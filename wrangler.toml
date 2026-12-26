@@ -1,1 +1,29 @@
+name = "tg-stream-worker"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+compatibility_flags = [ "nodejs_compat" ]
+
+[vars]
 GIST_URL = ""
+
+[[kv_namespaces]]
+binding = "SESSIONS"
+
+[observability]
+enabled = true
+
+[[durable_objects.bindings]]
+name = "STREAMER"
+class_name = "StreamerDO"
+
+[[durable_objects.bindings]]
+name = "GUARD"
+class_name = "GuardDO"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["StreamerDO"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["GuardDO"]
