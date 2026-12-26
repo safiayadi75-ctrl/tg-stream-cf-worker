@@ -246,6 +246,10 @@ async function handleCallback(cq: any, env: Env): Promise<void> {
 }
 
 async function handleUpdate(update: any, env: Env, ctx: ExecutionContext, origin: string): Promise<void> {
+    // القفل: البوت لا يرد إلا على الحسابات المذكورة في ADMIN_IDS. روابط /dl/ لا تتأثر.
+    const who = update.message?.from?.id ?? update.edited_message?.from?.id ?? update.callback_query?.from?.id;
+    if (!isAdmin(env, who)) return;
+
     if (update.callback_query) {
         await handleCallback(update.callback_query, env);
         return;
